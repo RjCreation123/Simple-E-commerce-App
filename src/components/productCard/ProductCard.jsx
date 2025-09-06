@@ -1,12 +1,13 @@
 import React from "react";
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onAddToCart }) => {
   const handleViewDetails = () => {
     console.log("View Details", product.title);
   };
 
   const handleAddToCart = () => {
     console.log("Added to cart", product.title);
+    onAddToCart(product);
   };
 
   return (

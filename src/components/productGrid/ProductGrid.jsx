@@ -1,7 +1,7 @@
 import React from "react";
 import ProductCard from "../productCard/ProductCard";
 
-const ProductGrid = ({ products }) => {
+const ProductGrid = ({ products, onAddToCart }) => {
 
   const categories = [...new Set(products.map((product) => product.category))];
 
@@ -14,7 +14,7 @@ const ProductGrid = ({ products }) => {
             {products
               .filter((product) => product.category === category)
               .map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
               ))}
           </div>
         </div>
